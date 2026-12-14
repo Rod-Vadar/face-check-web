@@ -13,6 +13,16 @@ An interactive prototype that explores face similarity using a camera and an ID 
 
 This project is a **demonstration, not an identity-verification or access-control system**. The score is cosine similarity, not a probability. The 0.363 threshold is illustrative and has not been validated for this application. The prototype does not authenticate ID documents or check liveness; do not use its result to make security or access decisions.
 
+## Engineering highlights
+
+- **Browser ML:** ONNX Runtime Web inference on the WebAssembly CPU backend.
+- **Computer vision:** face detection, landmark alignment, embedding extraction and cosine similarity.
+- **Web development:** camera permissions, live capture workflow and user feedback in HTML, CSS and JavaScript.
+- **Model integrity:** recognition model downloaded from a pinned commit and checked against its SHA-256 hash.
+- **Privacy-conscious design:** local inference without uploading camera images or embeddings.
+
+See the [Python desktop prototype](https://github.com/Rod-Vadar/id-face-check) for the related OpenCV/Tkinter implementation and its camera and detection failure-handling tests.
+
 ## How it works
 
 1. The browser requests camera permission and captures frames locally.
